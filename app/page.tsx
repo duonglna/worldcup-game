@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Trophy, Brain, Goal, BarChart3 } from 'lucide-react';
+import { TEAMS } from '@/lib/worldcup-2026';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex-1 px-4 py-12">
+      <div className="max-w-5xl mx-auto">
+        <section className="text-center mb-16">
+          <div className="inline-block text-6xl mb-4">🏆⚽</div>
+          <h1 className="text-5xl md:text-6xl font-black tracking-tight mb-3 bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+            World Cup 2026
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-zinc-300 max-w-2xl mx-auto">
+            Dự đoán nhà vô địch, chơi quiz, sút penalty. So tài với bạn bè trên bảng xếp hạng.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="mt-6 flex items-center justify-center gap-3 text-xs text-zinc-500">
+            <span>{TEAMS.length} đội</span>·
+            <span>3 mini game</span>·
+            <span>Leaderboard online</span>
+          </div>
+        </section>
+
+        <section className="grid md:grid-cols-3 gap-4 mb-12">
+          <Link
+            href="/bracket"
+            className="card hover:border-yellow-400/50 hover:scale-[1.02] transition group"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <Trophy className="w-8 h-8 text-yellow-400 mb-3 group-hover:rotate-12 transition-transform" />
+            <h2 className="text-xl font-bold mb-1">Bracket Predictor</h2>
+            <p className="text-sm text-zinc-400">
+              Chọn đội thắng từng cặp, từ vòng bảng đến chung kết. Lưu + share bracket.
+            </p>
+          </Link>
+
+          <Link
+            href="/quiz"
+            className="card hover:border-yellow-400/50 hover:scale-[1.02] transition group"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <Brain className="w-8 h-8 text-yellow-400 mb-3 group-hover:rotate-12 transition-transform" />
+            <h2 className="text-xl font-bold mb-1">World Cup Quiz</h2>
+            <p className="text-sm text-zinc-400">
+              15 câu hỏi về lịch sử, cầu thủ, kỷ lục. Điểm cao nhất lên bảng vàng.
+            </p>
+          </Link>
+
+          <Link
+            href="/penalty"
+            className="card hover:border-yellow-400/50 hover:scale-[1.02] transition group"
+          >
+            <Goal className="w-8 h-8 text-yellow-400 mb-3 group-hover:rotate-12 transition-transform" />
+            <h2 className="text-xl font-bold mb-1">Penalty Shootout</h2>
+            <p className="text-sm text-zinc-400">
+              5 lượt sút. Chọn góc sút, thủ môn bay ngược. Tính điểm theo độ khó.
+            </p>
+          </Link>
+        </section>
+
+        <section className="card">
+          <div className="flex items-center gap-2 mb-4">
+            <BarChart3 className="w-5 h-5 text-yellow-400" />
+            <h3 className="font-bold">Cách chơi</h3>
+          </div>
+          <ol className="space-y-2 text-sm text-zinc-300">
+            <li>1️⃣ <b>Đăng nhập/đăng ký</b> để lưu kết quả lên cloud</li>
+            <li>2️⃣ <b>Bracket:</b> dự đoán từ vòng 1/32 → chung kết. Auto-advance khi chọn.</li>
+            <li>3️⃣ <b>Quiz:</b> 15 câu random, có giải thích. Điểm lưu vào BXH.</li>
+            <li>4️⃣ <b>Penalty:</b> 5 lượt sút, đối đầu thủ môn AI. Càng sát góc càng khó.</li>
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }
